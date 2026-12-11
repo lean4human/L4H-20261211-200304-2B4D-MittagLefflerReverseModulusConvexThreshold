@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero second parameter the first summand is zero using the reciprocal Gamma convention. The real Gamma value at zero and Lean field division give this term.",
+      "clause": "mittag-leffler-series",
+      "conclusion": "The same entire function enters both the whole-plane bound and the positive-real logarithm. For a real argument the terms and their sum are real.",
+      "definitions": "The complex power is divided by Gamma at the first parameter times the index plus the second parameter. The real Gamma value is cast to the complex numbers.",
+      "dependencies": "The target uses Mathlib’s natural-indexed infinite sum and real Gamma function. The source states that the series represents an entire function.",
+      "hypotheses": "The series is defined in equation one point one for positive first parameter and real second parameter. The target uses first parameters at least two and nonnegative second parameters.",
+      "nonvacuity": "For positive second parameter the constant term is the positive reciprocal Gamma value. For zero second parameter the first-power coefficient is positive, so the series is still nontrivial.",
+      "quantifiers": "The sum includes every natural index starting at zero for each parameter pair and each complex argument.",
+      "scope_and_credit": "The definition is equation one point one on page one of the original paper. The zero-parameter convention agrees with the identity used in the proof of Theorem One part B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an argument with negative real part the real evaluated value is used with its sign, whereas the norm is always nonnegative.",
+      "clause": "global-reverse-modulus",
+      "conclusion": "Lean places the real-axis value on the left of a less-than-or-equal comparison with the modulus, the same direction as equation one point four.",
+      "definitions": "The norm is the modulus of the function evaluated at the complex argument. The other quantity is its real value at the real part of that argument.",
+      "dependencies": "The series has real coefficients and is evaluated at the embedded real part. Complex.re takes that real value and the complex norm gives its modulus at the original argument.",
+      "hypotheses": "The first parameter is at least two and the second is nonnegative. The inner universal quantifier imposes no restriction on the complex argument.",
+      "nonvacuity": "The condition tests arguments off the real axis even though real arguments satisfy the comparison between a real value and its absolute value.",
+      "quantifiers": "For each parameter pair in scope, the inequality is quantified over all complex arguments, including the entire left and right half-planes.",
+      "scope_and_credit": "Equation one point four is the paper’s reverse modulus bound. Conjecture Twenty-Six asks for its exact global parameter range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The open half-line excludes integration mass at zero. The constant term accounts for the limiting value at zero, while the linear term is allowed in the integral characterization.",
+      "clause": "complete-bernstein-representation",
+      "conclusion": "The function equals the constant and linear terms plus the integral of the function argument divided by that argument plus the integration variable.",
+      "definitions": "A real Borel measure restricted to the open positive half-line gives a measure there. Conversely a Borel measure on this half-line extends to the reals by zero.",
+      "dependencies": "Mathlib’s real Borel structure, measure restriction, integrability on a set and real integration express the Stieltjes characterization.",
+      "hypotheses": "The coefficients are both nonnegative. The reciprocal of one plus the integration variable is integrable on the positive half-line against the measure.",
+      "nonvacuity": "The zero measure is permitted. For each positive function argument the kernel is dominated by the weight times the greater of one and the argument, so the integral is finite.",
+      "quantifiers": "For each candidate real function, one pair of real coefficients and one positive measure must work simultaneously for every positive argument.",
+      "scope_and_credit": "The preceding paragraph of the conjecture cites chapter six of Schilling, Song and Vondraček. Theorem Six point Two provides the representation used in the manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The normalized product tends to one at zero. The constant in a complete Bernstein representation equals the right limit at zero, so the normalized logarithm represents the additive class.",
+      "clause": "normalized-logarithm",
+      "conclusion": "The positive-parameter guard introduces a biconditional between the global bound and the complete Bernstein condition. The cutoff equivalence then gives the full three-way equivalence.",
+      "definitions": "The function is the real logarithm of Gamma of the second parameter times the real Mittag–Leffler value, matching the additive normalization in the Frullani formula.",
+      "dependencies": "Mathlib supplies real logarithm and Gamma, and the preceding Frullani paragraph of the source displays the Gamma normalization as an additive logarithmic constant.",
+      "hypotheses": "A positive second parameter makes the Gamma factor positive and the series strictly positive at every positive real argument.",
+      "nonvacuity": "The positive constant and first-power coefficients give a positive, nonconstant function of the positive argument, so the logarithm is genuine.",
+      "quantifiers": "For each first parameter at least two and each strictly positive second parameter, the resulting function is tested on the positive real half-line.",
+      "scope_and_credit": "The paper’s authors state the logarithmic characterization up to additive translation immediately before the conjecture and refer to the Bernstein functions monograph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Theorem One part B and the cutoff force the function to be at least twice its input minus one. Together with its value at two and convexity this makes every secant slope on the ray at least two.",
+      "clause": "threshold-function",
+      "conclusion": "The existence claim combines the endpoint, codomain, strict increase and convexity with all the specified equivalences.",
+      "definitions": "Set.MapsTo, StrictMonoOn and ConvexOn constrain the same function on the closed ray starting at two.",
+      "dependencies": "The proof of equivalence with the paper’s use of increasing uses Theorem One part B, the stated endpoint, and the secant inequality for a convex function.",
+      "hypotheses": "The function has values at least three on the ray and takes the value three at its left endpoint.",
+      "nonvacuity": "The affine function equal to twice its input minus one meets all geometric requirements. The analytical equivalences therefore impose the substantive existence claim.",
+      "quantifiers": "One real function is chosen before the universally quantified real parameters and is used for all parameter pairs.",
+      "scope_and_credit": "The paper’s four authors pose the threshold claim. Their assumptions force strict increase even under the nondecreasing reading of increasing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At first parameter two, Theorem One part B yields the bound through second parameter three. Proposition Nineteen yields failure for every larger second parameter.",
+      "clause": "cutoff-equivalence",
+      "conclusion": "The universal reverse bound holds exactly when the second parameter is less than or equal to the threshold. Equality at the cutoff is included.",
+      "definitions": "The parameter test compares the second parameter to the value of the threshold function at the first parameter.",
+      "dependencies": "The cutoff uses the ordinary real order, the existentially quantified function and the previously defined universal complex comparison.",
+      "hypotheses": "The first parameter is at least two and the second is at least zero in this part. The logarithmic biconditional carries its own positive-parameter guard.",
+      "nonvacuity": "The second parameter can lie on either side of the finite cutoff. At first parameter two the source exhibits both validity and failure.",
+      "quantifiers": "The cutoff equivalence applies to each pair of real parameters with one threshold depending only on the first parameter.",
+      "scope_and_credit": "The last condition of Conjecture Twenty-Six asks for an exact cutoff. Theorem One and Proposition Nineteen establish the endpoint at first parameter two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The function at this endpoint vanishes at zero argument. The normalization involving Gamma of the second parameter is used only for a positive second parameter.",
+      "clause": "zero-second-parameter",
+      "conclusion": "At zero second parameter both the global reverse bound and the cutoff comparison hold, and Lean demands precisely their equivalence there.",
+      "definitions": "The paper shifts the series indices to write the function at zero second parameter as the argument times the function with both parameters equal to the first parameter.",
+      "dependencies": "The endpoint follows from Theorem One part B and its series identity, and the cutoff comparison follows directly from the stated range.",
+      "hypotheses": "The statement uses the closed first-parameter ray of Theorem One part B. The threshold codomain gives values at least three on that same ray.",
+      "nonvacuity": "This endpoint is valid across the full first-parameter ray, including its left endpoint. The open part still ranges over every positive second parameter.",
+      "quantifiers": "The endpoint applies with the second parameter fixed to zero for every first parameter at least two. The logarithmic biconditional is quantified only for positive second parameter.",
+      "scope_and_credit": "The original authors prove this zero-parameter case. The frozen statement includes it alongside their open positive-parameter conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a8d18f90e2e58ad5ef1f2695d6addd20c07605bb1ed81bbea85b18228dcaf603",
+  "repository": "lean4human/L4H-20261211-200304-2B4D-MittagLefflerReverseModulusConvexThreshold",
+  "reviewer_operation": "site-review-HtrewKXpBS1a4w6UMjmFtColR_EJVIFYSgiyQEmA7Lc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The audit accounts for the entire series definition, the whole-plane direction of the reverse bound, and all three terms of the equivalence in Conjecture Twenty-Six. The preceding Frullani formula gives the logarithm up to an additive constant and displays its Gamma normalization. The normalized logarithm tends to zero at the origin. In the Stieltjes representation the integral tends to zero by domination by the stated integrable weight for arguments at most one. The constant is therefore the right limit, and removing it gives the normalized representative. The zero-second-parameter equivalence follows from the original theorem and the threshold range. Theorem One part B forces the threshold to be bounded below by twice the first parameter minus one. Its value at two and convexity force every secant slope to be at least two, which also covers a nondecreasing reading of the source. The two biconditionals with the global bound give all pairwise implications.",
+  "source_digest": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad",
+  "target_id": "proposition"
+}

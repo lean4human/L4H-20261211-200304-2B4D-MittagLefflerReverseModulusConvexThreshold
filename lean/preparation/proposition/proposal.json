@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The two-parameter Mittag–Leffler function is defined for $\\alpha>0$, real $\\beta$, and $z\\in\\mathbb C$ by\n$$E_{\\alpha,\\beta}(z)=\\sum_{n=0}^{\\infty}\\frac{z^n}{\\Gamma(\\alpha n+\\beta)}.$$\nThe reciprocal gamma coefficient is zero at a pole. For $\\beta>0$ the series has positive values on the positive real axis, and $\\Gamma(\\beta)E_{\\alpha,\\beta}(0)=1$.",
+      "id": "mittag-leffler-series",
+      "lean_fragment": "  let mittagLeffler (α β : ℝ) (z : ℂ) : ℂ :=\n    tsum (fun n : ℕ => z ^ n / (Real.Gamma (α * (n : ℝ) + β) : ℂ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. For every $z\\in\\mathbb C$, $\\lvert E_{\\alpha,\\beta}(z)\\rvert\\ge E_{\\alpha,\\beta}(\\operatorname{Re}z)$.",
+      "id": "global-reverse-modulus",
+      "lean_fragment": "  let globalReverseBound (α β : ℝ) : Prop :=\n    ∀ z : ℂ, (mittagLeffler α β (z.re : ℂ)).re ≤ ‖mittagLeffler α β z‖",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, a function $g$ on $(0,\\infty)$ is a complete Bernstein function if there are $a,b\\ge0$ and a positive Borel measure $\\mu$ on $(0,\\infty)$ with $\\int_{(0,\\infty)}(1+t)^{-1}\\,\\mu(dt)<\\infty$ such that, for every $x>0$,\n$$g(x)=a+bx+\\int_{(0,\\infty)}\\frac{x}{x+t}\\,\\mu(dt).$$",
+      "id": "complete-bernstein-representation",
+      "lean_fragment": "  let positive := Set.Ioi (0 : ℝ)\n  let isCompleteBernstein (g : ℝ → ℝ) : Prop :=\n    ∃ (a b : ℝ) (μ : MeasureTheory.Measure ℝ),\n      0 ≤ a ∧ 0 ≤ b ∧\n        MeasureTheory.IntegrableOn (fun t : ℝ => (1 + t)⁻¹) positive μ ∧\n        ∀ x : ℝ, 0 < x →\n          g x = a + b * x +\n            MeasureTheory.integral (μ.restrict positive) (fun t => x / (x + t))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The function $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ on $(0,\\infty)$ is a complete Bernstein function.",
+      "id": "normalized-logarithm",
+      "lean_fragment": "          (0 < β →\n            (globalReverseBound α β ↔\n              isCompleteBernstein\n                (fun x : ℝ => Real.log (Real.Gamma β * (mittagLeffler α β (x : ℂ)).re))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does there exist a strictly increasing convex function $f\\colon[2,\\infty)\\to[3,\\infty)$ with $f(2)=3$ such that for every real $\\alpha\\ge 2$ and every real $\\beta>0$, all three conditions are equivalent?",
+      "id": "threshold-function",
+      "lean_fragment": "  let domain := Set.Ici (2 : ℝ)\n  ∃ f : ℝ → ℝ,\n    Set.MapsTo f domain (Set.Ici (3 : ℝ)) ∧\n      StrictMonoOn f domain ∧ ConvexOn ℝ domain f ∧ f 2 = 3 ∧\n      ∀ α β : ℝ, 2 ≤ α → 0 ≤ β →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. The function $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ on $(0,\\infty)$ is a complete Bernstein function.\n3. $\\beta\\le f(\\alpha)$.",
+      "id": "cutoff-equivalence",
+      "lean_fragment": "      ∀ α β : ℝ, 2 ≤ α → 0 ≤ β →\n        (globalReverseBound α β ↔ β ≤ f α) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The global inequality and the cutoff condition also agree at $\\beta=0$. Both hold there for every $\\alpha\\ge 2$. This endpoint is already covered by Theorem One, part B, through the identity $E_{\\alpha,0}(z)=zE_{\\alpha,\\alpha}(z)$. The logarithmic condition uses the additive normalization from the paragraph preceding the conjecture, which applies for $\\beta>0$.",
+      "id": "zero-second-parameter",
+      "lean_fragment": "      ∀ α β : ℝ, 2 ≤ α → 0 ≤ β →\n        (globalReverseBound α β ↔ β ≤ f α) ∧\n          (0 < β →",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-29bb13a24a5eea4764479ecc6eee07e3ce10da09",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target states the convex threshold, the two equivalences for positive second parameter and the known endpoint at zero second parameter. It uses the Stieltjes integral representation for the complete Bernstein property.",
+      "credit": "Roberto Garrappa, Stefan Gerhold, Marina Popolizio and Thomas Simon posed Conjecture Twenty-Six and established the reverse bound at zero second parameter in Theorem One. René L. Schilling, Renming Song and Zoran Vondraček are credited for the integral representation.",
+      "motivation": "Determine when the modulus of the two-parameter Mittag–Leffler function dominates its value at the real part throughout the complex plane. The conjecture connects that region to the complete Bernstein property of the additively normalized logarithm.",
+      "statement": "Does there exist a strictly increasing convex function $f\\colon[2,\\infty)\\to[3,\\infty)$ with $f(2)=3$ such that for every real $\\alpha\\ge 2$ and every real $\\beta>0$, all three conditions are equivalent?\n\n1. For every $z\\in\\mathbb C$, $\\lvert E_{\\alpha,\\beta}(z)\\rvert\\ge E_{\\alpha,\\beta}(\\operatorname{Re}z)$.\n2. The function $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ on $(0,\\infty)$ is a complete Bernstein function.\n3. $\\beta\\le f(\\alpha)$.\n\nThe global inequality and the cutoff condition also agree at $\\beta=0$. Both hold there for every $\\alpha\\ge 2$. This endpoint is already covered by Theorem One, part B, through the identity $E_{\\alpha,0}(z)=zE_{\\alpha,\\alpha}(z)$. The logarithmic condition uses the additive normalization from the paragraph preceding the conjecture, which applies for $\\beta>0$.",
+      "title": "Conjecture Twenty-Six on the Convex Threshold for the Reverse Mittag–Leffler Modulus Inequality"
+    },
+    "zh": {
+      "contribution": "形式化目标写出共同的凸阈值、第二参数为正时的两项等价关系，以及第二参数为零时已有定理覆盖的端点。完全伯恩斯坦性质采用斯蒂尔切斯积分表示。",
+      "credit": "Roberto Garrappa、Stefan Gerhold、Marina Popolizio 与 Thomas Simon 提出猜想二十六，并在定理一中证明第二参数为零时的反向模不等式。完全伯恩斯坦函数的积分表示见 René L. Schilling、Renming Song 与 Zoran Vondraček 的专著。",
+      "motivation": "确定双参数米塔格－莱夫勒函数的模何时在整个复平面上至少等于该函数在自变量实部的取值。猜想将这一参数区域与加法归一化后的对数具有完全伯恩斯坦性质联系起来。",
+      "statement": "是否存在严格递增的凸函数 $f\\colon[2,\\infty)\\to[3,\\infty)$，满足 $f(2)=3$，使得对任意实数 $\\alpha\\ge 2$ 和任意实数 $\\beta>0$，以下三个条件等价？\n\n1. 对所有 $z\\in\\mathbb C$，有 $\\lvert E_{\\alpha,\\beta}(z)\\rvert\\ge E_{\\alpha,\\beta}(\\operatorname{Re}z)$。\n2. $(0,\\infty)$ 上的函数 $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ 是完全伯恩斯坦函数。\n3. $\\beta\\le f(\\alpha)$。\n\n当 $\\beta=0$ 时，全局不等式与阈值条件对每个 $\\alpha\\ge 2$ 都成立。原文定理一第二部分已通过恒等式 $E_{\\alpha,0}(z)=zE_{\\alpha,\\alpha}(z)$ 证明这一端点。对数条件采用猜想前一段给出的加法归一化，适用于 $\\beta>0$。",
+      "title": "关于 Mittag–Leffler 反向模不等式凸阈值的猜想二十六"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-200304-2B4D-MittagLefflerReverseModulusConvexThreshold",
+  "review_scope": {
+    "boundary_cases": "At first parameter two the cutoff is three. At zero second parameter the bound follows from Theorem One and the cutoff from its range. The lower bound on the threshold together with convexity and its left endpoint entails strict increase.",
+    "correspondence": {
+      "conclusion": "One increasing convex function with value three at two realizes the cutoff, and the cutoff, global reverse bound and complete Bernstein property are equivalent at every positive second parameter.",
+      "correspondence": "The two biconditionals share the global reverse bound and give the three-way equivalence. The real part of the real-axis evaluation in Lean gives the signed paper value and the logarithm includes the displayed additive normalization.",
+      "definitions": "Equation one point one gives the Mittag–Leffler series. The preceding Frullani formula fixes the additive normalization, and the cited monograph gives the Stieltjes integral characterization of complete Bernstein functions.",
+      "hypotheses": "The first parameter is at least two. The second is positive for the logarithmic characterization and nonnegative for the cutoff equivalence. The threshold maps the closed first-parameter ray to values at least three.",
+      "reviewer": "site-review-HtrewKXpBS1a4w6UMjmFtColR_EJVIFYSgiyQEmA7Lc",
+      "scope": "The target is the numbered conjecture read with its preceding paragraph. The endpoint at first parameter two and the bound at zero second parameter are already covered by the original paper.",
+      "source_statement": "The original authors state Conjecture Twenty-Six on page nineteen of arXiv version four. The discussion on pages eighteen and nineteen describes the global reverse bound, zero location and the additive interpretation of the logarithm."
+    },
+    "dependencies": "Mathlib supplies the series operators, Gamma, complex norm, logarithm, convexity and measure theory. The mathematical correspondence uses Theorem One part B, Proposition Nineteen and the cited Stieltjes characterization.",
+    "domains": "The bound quantifies the full complex plane. The logarithm is evaluated at positive real arguments and the measure is restricted to the positive half-line. The threshold conditions apply on the closed first-parameter ray.",
+    "nonvacuity": "The source proves the bound for all second parameter values from zero through three at first parameter two and proves failure above three there. The Bernstein condition requires a representation for every positive real argument.",
+    "preparer": "site-publication-29bb13a24a5eea4764479ecc6eee07e3ce10da09",
+    "reviewer": "site-review-HtrewKXpBS1a4w6UMjmFtColR_EJVIFYSgiyQEmA7Lc",
+    "source_sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad",
+    "target_digest": "e6d83ca22fa9cb5b7cec5a62b7321208ea0771113cda3d208c2ac2e76359fa5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Roberto Garrappa",
+      "Stefan Gerhold",
+      "Marina Popolizio",
+      "Thomas Simon"
+    ],
+    "locator": "Section Four, Conjecture Twenty-Six on page nineteen, with the preceding discussion on pages eighteen and nineteen.",
+    "path": "README.md",
+    "prior_credit": "Garrappa, Gerhold, Popolizio and Simon posed the conjecture and established the second-parameter zero case in Theorem One, part B. The integral characterization of complete Bernstein functions is from Schilling, Song and Vondraček.",
+    "revision": "29bb13a24a5eea4764479ecc6eee07e3ce10da09",
+    "sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad"
+  },
+  "source_digest": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad",
+  "sources": {
+    "README.md": {
+      "sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let mittagLeffler (α β : ℝ) (z : ℂ) : ℂ :=\n    tsum (fun n : ℕ => z ^ n / (Real.Gamma (α * (n : ℝ) + β) : ℂ))\n  let globalReverseBound (α β : ℝ) : Prop :=\n    ∀ z : ℂ, (mittagLeffler α β (z.re : ℂ)).re ≤ ‖mittagLeffler α β z‖\n  let positive := Set.Ioi (0 : ℝ)\n  let isCompleteBernstein (g : ℝ → ℝ) : Prop :=\n    ∃ (a b : ℝ) (μ : MeasureTheory.Measure ℝ),\n      0 ≤ a ∧ 0 ≤ b ∧\n        MeasureTheory.IntegrableOn (fun t : ℝ => (1 + t)⁻¹) positive μ ∧\n        ∀ x : ℝ, 0 < x →\n          g x = a + b * x +\n            MeasureTheory.integral (μ.restrict positive) (fun t => x / (x + t))\n  let domain := Set.Ici (2 : ℝ)\n  ∃ f : ℝ → ℝ,\n    Set.MapsTo f domain (Set.Ici (3 : ℝ)) ∧\n      StrictMonoOn f domain ∧ ConvexOn ℝ domain f ∧ f 2 = 3 ∧\n      ∀ α β : ℝ, 2 ≤ α → 0 ≤ β →\n        (globalReverseBound α β ↔ β ≤ f α) ∧\n          (0 < β →\n            (globalReverseBound α β ↔\n              isCompleteBernstein\n                (fun x : ℝ => Real.log (Real.Gamma β * (mittagLeffler α β (x : ℂ)).re))))\n",
+    "state": "preparing",
+    "target_digest": "e6d83ca22fa9cb5b7cec5a62b7321208ea0771113cda3d208c2ac2e76359fa5c"
+  },
+  "target_id": "proposition"
+}
