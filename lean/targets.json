@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-200304-2B4D-MittagLefflerReverseModulusConvexThreshold",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist a strictly increasing convex function $f\\colon[2,\\infty)\\to[3,\\infty)$ with $f(2)=3$ such that for every real $\\alpha\\ge 2$ and every real $\\beta>0$, all three conditions are equivalent?\n\n1. For every $z\\in\\mathbb C$, $\\lvert E_{\\alpha,\\beta}(z)\\rvert\\ge E_{\\alpha,\\beta}(\\operatorname{Re}z)$.\n2. The function $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ on $(0,\\infty)$ is a complete Bernstein function.\n3. $\\beta\\le f(\\alpha)$.\n\nThe global inequality and the cutoff condition also agree at $\\beta=0$. Both hold there for every $\\alpha\\ge 2$. This endpoint is already covered by Theorem One, part B, through the identity $E_{\\alpha,0}(z)=zE_{\\alpha,\\alpha}(z)$. The logarithmic condition uses the additive normalization from the paragraph preceding the conjecture, which applies for $\\beta>0$.",
+          "title": "Conjecture Twenty-Six on the Convex Threshold for the Reverse Mittag–Leffler Modulus Inequality",
+          "value": "The conjecture asks for a single convex boundary that characterizes the global reverse modulus inequality and connects it to the complete Bernstein property of the normalized logarithm."
+        },
+        "zh": {
+          "statement": "是否存在严格递增的凸函数 $f\\colon[2,\\infty)\\to[3,\\infty)$，满足 $f(2)=3$，使得对任意实数 $\\alpha\\ge 2$ 和任意实数 $\\beta>0$，以下三个条件等价？\n\n1. 对所有 $z\\in\\mathbb C$，有 $\\lvert E_{\\alpha,\\beta}(z)\\rvert\\ge E_{\\alpha,\\beta}(\\operatorname{Re}z)$。\n2. $(0,\\infty)$ 上的函数 $x\\mapsto\\log\\!\\bigl(\\Gamma(\\beta)E_{\\alpha,\\beta}(x)\\bigr)$ 是完全伯恩斯坦函数。\n3. $\\beta\\le f(\\alpha)$。\n\n当 $\\beta=0$ 时，全局不等式与阈值条件对每个 $\\alpha\\ge 2$ 都成立。原文定理一第二部分已通过恒等式 $E_{\\alpha,0}(z)=zE_{\\alpha,\\alpha}(z)$ 证明这一端点。对数条件采用猜想前一段给出的加法归一化，适用于 $\\beta>0$。",
+          "title": "关于 Mittag–Leffler 反向模不等式凸阈值的猜想二十六",
+          "value": "猜想寻求一条凸边界，刻画反向模不等式在整个复平面上成立的参数范围，并将其与归一化对数的完全伯恩斯坦性质联系起来。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Roberto Garrappa",
+          "Stefan Gerhold",
+          "Marina Popolizio",
+          "Thomas Simon"
+        ],
+        "locator": "Section Four, Conjecture Twenty-Six on page nineteen, with the preceding discussion on pages eighteen and nineteen.",
+        "path": "README.md",
+        "prior_credit": "Garrappa, Gerhold, Popolizio and Simon posed the conjecture and established the second-parameter zero case in Theorem One, part B. The integral characterization of complete Bernstein functions is from Schilling, Song and Vondraček.",
+        "revision": "29bb13a24a5eea4764479ecc6eee07e3ce10da09",
+        "sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad"
+      },
+      "state": "preparing",
+      "target_digest": "e6d83ca22fa9cb5b7cec5a62b7321208ea0771113cda3d208c2ac2e76359fa5c"
+    }
+  }
 }
