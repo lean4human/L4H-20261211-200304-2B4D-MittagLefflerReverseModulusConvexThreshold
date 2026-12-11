@@ -24,6 +24,30 @@
           "value": "猜想寻求一条凸边界，刻画反向模不等式在整个复平面上成立的参数范围，并将其与归一化对数的完全伯恩斯坦性质联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "At first parameter two the cutoff is three. At zero second parameter the bound follows from Theorem One and the cutoff from its range. The lower bound on the threshold together with convexity and its left endpoint entails strict increase.",
+        "correspondence": {
+          "conclusion": "One increasing convex function with value three at two realizes the cutoff, and the cutoff, global reverse bound and complete Bernstein property are equivalent at every positive second parameter.",
+          "correspondence": "The two biconditionals share the global reverse bound and give the three-way equivalence. The real part of the real-axis evaluation in Lean gives the signed paper value and the logarithm includes the displayed additive normalization.",
+          "definitions": "Equation one point one gives the Mittag–Leffler series. The preceding Frullani formula fixes the additive normalization, and the cited monograph gives the Stieltjes integral characterization of complete Bernstein functions.",
+          "hypotheses": "The first parameter is at least two. The second is positive for the logarithmic characterization and nonnegative for the cutoff equivalence. The threshold maps the closed first-parameter ray to values at least three.",
+          "reviewer": "site-review-HtrewKXpBS1a4w6UMjmFtColR_EJVIFYSgiyQEmA7Lc",
+          "scope": "The target is the numbered conjecture read with its preceding paragraph. The endpoint at first parameter two and the bound at zero second parameter are already covered by the original paper.",
+          "source_statement": "The original authors state Conjecture Twenty-Six on page nineteen of arXiv version four. The discussion on pages eighteen and nineteen describes the global reverse bound, zero location and the additive interpretation of the logarithm."
+        },
+        "dependencies": "Mathlib supplies the series operators, Gamma, complex norm, logarithm, convexity and measure theory. The mathematical correspondence uses Theorem One part B, Proposition Nineteen and the cited Stieltjes characterization.",
+        "domains": "The bound quantifies the full complex plane. The logarithm is evaluated at positive real arguments and the measure is restricted to the positive half-line. The threshold conditions apply on the closed first-parameter ray.",
+        "evidence": {
+          "audit_sha256": "51457fd10fd3162c89981f44d54f06fec220937ae4fb933086a55c2844bfcdf6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a8d18f90e2e58ad5ef1f2695d6addd20c07605bb1ed81bbea85b18228dcaf603"
+        },
+        "nonvacuity": "The source proves the bound for all second parameter values from zero through three at first parameter two and proves failure above three there. The Bernstein condition requires a representation for every positive real argument.",
+        "preparer": "site-publication-29bb13a24a5eea4764479ecc6eee07e3ce10da09",
+        "reviewer": "site-review-HtrewKXpBS1a4w6UMjmFtColR_EJVIFYSgiyQEmA7Lc",
+        "source_sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad",
+        "target_digest": "e6d83ca22fa9cb5b7cec5a62b7321208ea0771113cda3d208c2ac2e76359fa5c"
+      },
       "source": {
         "authors": [
           "Roberto Garrappa",
@@ -37,7 +61,7 @@
         "revision": "29bb13a24a5eea4764479ecc6eee07e3ce10da09",
         "sha256": "38eb0e8e023b684616cde6b5c52a231e1e003fe81dd6a9173c8c4471e39b7aad"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e6d83ca22fa9cb5b7cec5a62b7321208ea0771113cda3d208c2ac2e76359fa5c"
     }
   }
